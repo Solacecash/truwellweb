@@ -1,0 +1,3905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruWell AI™ - The Future of Product Safety</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: #0a0a0a;
+            color: #ffffff;
+        }
+
+        /* Enhanced Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(45deg, #0a0a0a, #1a1a2e, #16213e, #0f3460);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            overflow: hidden;
+        }
+
+        .animated-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23ffffff" stroke-width="0.1" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .animated-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 25% 25%, rgba(76, 175, 80, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 75% 75%, rgba(27, 54, 93, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 50%, rgba(76, 175, 80, 0.05) 0%, transparent 70%);
+            animation: orbitalMotion 30s linear infinite;
+        }
+
+        @keyframes orbitalMotion {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        /* Floating background elements */
+        .bg-element {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(76, 175, 80, 0.1), rgba(27, 54, 93, 0.1));
+            animation: bgElementFloat 15s ease-in-out infinite;
+        }
+
+        .bg-element:nth-child(1) {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .bg-element:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 15%;
+            animation-delay: -5s;
+        }
+
+        .bg-element:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            bottom: 20%;
+            left: 70%;
+            animation-delay: -10s;
+        }
+
+        @keyframes bgElementFloat {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.3;
+            }
+            50% { 
+                transform: translateY(-30px) rotate(180deg);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        /* Cursor Effects */
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: linear-gradient(45deg, #4CAF50, #66BB6A);
+            border-radius: 50%;
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            transition: transform 0.1s ease;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.6);
+        }
+
+        .cursor-ring {
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(76, 175, 80, 0.3);
+            border-radius: 50%;
+            position: fixed;
+            z-index: 9998;
+            pointer-events: none;
+            transition: all 0.15s ease;
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, rgba(76, 175, 80, 0.8), transparent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9997;
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: linear-gradient(45deg, #4CAF50, #2E7D32);
+            border-radius: 50%;
+            animation: floatParticle 6s linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) translateX(0px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Interactive Elements */
+        .interactive-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .interactive-hover:hover {
+            transform: translateY(-5px);
+            filter: brightness(1.1);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            box-shadow: 0 10px 40px rgba(76, 175, 80, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1B365D;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            filter: drop-shadow(0 2px 8px rgba(76, 175, 80, 0.3));
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #1B365D, #2E7D32);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        .nav-links a:hover {
+            color: #4CAF50;
+            background: rgba(76, 175, 80, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 2rem 0;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32, #66BB6A);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(76, 175, 80, 0.3)); }
+            to { filter: drop-shadow(0 0 30px rgba(76, 175, 80, 0.6)); }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            margin-bottom: 2rem;
+            color: #B0BEC5;
+            font-weight: 300;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            color: #E0E0E0;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #4CAF50;
+            border: 2px solid #4CAF50;
+        }
+
+        .btn-secondary:hover {
+            background: #4CAF50;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* App Store Buttons */
+        .app-store-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .app-store-btn {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .app-store-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .app-store-btn img {
+            width: 32px;
+            height: 32px;
+        }
+
+        /* Phone Mockup */
+        /* Enhanced Phone Mockup Animations */
+        .phone-mockup {
+            position: relative;
+            width: 320px;
+            height: 640px;
+            margin: 6rem auto 0;
+            background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
+            border-radius: 45px;
+            padding: 8px;
+            box-shadow: 
+                0 0 0 2px #333,
+                0 0 0 4px #1a1a1a,
+                0 25px 80px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: floatPhone 6s ease-in-out infinite;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .phone-mockup:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 
+                0 0 0 2px #4CAF50,
+                0 0 0 4px #1a1a1a,
+                0 35px 100px rgba(76, 175, 80, 0.3);
+        }
+
+        @keyframes floatPhone {
+            0%, 100% { transform: translateY(0px) rotateY(-2deg) rotateX(5deg); }
+            50% { transform: translateY(-20px) rotateY(2deg) rotateX(-2deg); }
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #000, #0a0a0a);
+            border-radius: 37px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+            animation: screenPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes screenPulse {
+            0%, 100% { 
+                box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 
+                            inset 0 0 20px rgba(76, 175, 80, 0.1);
+            }
+            50% { 
+                box-shadow: inset 0 0 0 1px rgba(76, 175, 80, 0.3), 
+                            inset 0 0 40px rgba(76, 175, 80, 0.2);
+            }
+        }
+
+        .phone-screen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.1) 0%, 
+                transparent 50%, 
+                rgba(76, 175, 80, 0.05) 100%);
+            pointer-events: none;
+            z-index: 100;
+            animation: screenShimmer 6s ease-in-out infinite;
+        }
+
+        @keyframes screenShimmer {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px 10px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            animation: statusBarGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes statusBarGlow {
+            0%, 100% { background: rgba(0, 0, 0, 0.3); }
+            50% { background: rgba(76, 175, 80, 0.1); }
+        }
+
+        .app-interface {
+            padding: 20px;
+            height: calc(100% - 60px);
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(180deg, #0a0a0a, #1a1a2e);
+            animation: interfaceSlide 8s ease-in-out infinite;
+        }
+
+        @keyframes interfaceSlide {
+            0%, 100% { transform: translateY(0px); }
+            25% { transform: translateY(-5px); }
+            75% { transform: translateY(5px); }
+        }
+
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: headerPulse 4s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes headerPulse {
+            0%, 100% { 
+                background: rgba(255, 255, 255, 0.05);
+                transform: scale(1);
+            }
+            50% { 
+                background: rgba(76, 175, 80, 0.1);
+                transform: scale(1.02);
+            }
+        }
+
+        .app-header:hover {
+            background: rgba(76, 175, 80, 0.15);
+            transform: scale(1.05);
+        }
+
+        .app-header img {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(5deg); }
+        }
+
+        .scan-area {
+            flex: 1;
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(76, 175, 80, 0.15), transparent 50%),
+                linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(46, 125, 50, 0.05));
+            border: 2px dashed #4CAF50;
+            border-radius: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 4px 20px rgba(76, 175, 80, 0.1);
+            animation: scanAreaPulse 3s ease-in-out infinite;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes scanAreaPulse {
+            0%, 100% { 
+                border-color: #4CAF50;
+                box-shadow: inset 0 4px 20px rgba(76, 175, 80, 0.1);
+            }
+            50% { 
+                border-color: #66BB6A;
+                box-shadow: inset 0 4px 30px rgba(76, 175, 80, 0.2);
+            }
+        }
+
+        .scan-area:hover {
+            transform: scale(1.02);
+            border-color: #81C784;
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(76, 175, 80, 0.25), transparent 50%),
+                linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(46, 125, 50, 0.1));
+        }
+
+        .scan-area::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, rgba(76, 175, 80, 0.1), transparent 30%);
+            animation: rotateScan 4s linear infinite;
+        }
+
+        @keyframes rotateScan {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .scan-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(76, 175, 80, 0.8) 30%, 
+                rgba(76, 175, 80, 1) 50%, 
+                rgba(76, 175, 80, 0.8) 70%, 
+                transparent);
+            animation: scanLine 3s ease-in-out infinite;
+            border-radius: 2px;
+            z-index: 10;
+        }
+
+        @keyframes scanLine {
+            0%, 100% { transform: translateY(0) scaleX(0.5); opacity: 0; }
+            10% { opacity: 1; scaleX(1); }
+            50% { transform: translateY(180px); opacity: 1; scaleX(1); }
+            90% { opacity: 1; scaleX(1); }
+        }
+
+        .scan-icon {
+            font-size: 4rem;
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            animation: scanIconPulse 2s ease-in-out infinite;
+            z-index: 10;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes scanIconPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        .scan-icon:hover {
+            transform: scale(1.2) rotate(10deg);
+            filter: drop-shadow(0 0 20px rgba(76, 175, 80, 0.8));
+        }
+
+        .scan-text {
+            z-index: 10;
+            text-align: center;
+            animation: textFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes textFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .safety-score {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: 
+                linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(76, 175, 80, 0.1));
+            padding: 1.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.15);
+            animation: scoreFloat 3s ease-in-out infinite;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes scoreFloat {
+            0%, 100% { 
+                box-shadow: 0 8px 25px rgba(76, 175, 80, 0.15);
+                transform: translateY(0px);
+            }
+            50% { 
+                box-shadow: 0 12px 35px rgba(76, 175, 80, 0.25);
+                transform: translateY(-5px);
+            }
+        }
+
+        .safety-score:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(76, 175, 80, 0.3);
+        }
+
+        .score-icon {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 4px 8px rgba(76, 175, 80, 0.3));
+            animation: scoreIconSpin 6s ease-in-out infinite;
+        }
+
+        @keyframes scoreIconSpin {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(360deg) scale(1.1); }
+        }
+
+        /* Interactive button effects */
+        .interactive-btn {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 10px;
+            padding: 0.5rem;
+            margin-left: auto;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: btnPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes btnPulse {
+            0%, 100% { background: rgba(76, 175, 80, 0.2); }
+            50% { background: rgba(76, 175, 80, 0.3); }
+        }
+
+        .interactive-btn:hover {
+            background: rgba(76, 175, 80, 0.4);
+            transform: scale(1.1);
+        }
+
+        /* Additional Mockup Elements */
+        .ingredient-list {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1rem;
+            margin-top: 1rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .ingredient-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .ingredient-item:last-child {
+            border-bottom: none;
+        }
+
+        .risk-indicator {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .risk-low { background: rgba(76, 175, 80, 0.2); color: #4CAF50; }
+        .risk-medium { background: rgba(255, 152, 0, 0.2); color: #FF9800; }
+        .risk-high { background: rgba(244, 67, 54, 0.2); color: #F44336; }
+
+        /* Features Section */
+        .features {
+            padding: 8rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #B0BEC5;
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-bottom: 6rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), transparent);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(76, 175, 80, 0.2);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: #4CAF50;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .feature-description {
+            color: #B0BEC5;
+            line-height: 1.7;
+        }
+
+        /* Dynamic How It Works Section */
+        .how-it-works {
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.05), rgba(46, 125, 50, 0.05));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .how-it-works::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="workflow-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="%234CAF50" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23workflow-grid)"/></svg>');
+            animation: workflowGrid 15s linear infinite;
+        }
+
+        @keyframes workflowGrid {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(20px) translateY(20px); }
+        }
+
+        .steps-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .workflow-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .workflow-title h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #1B365D, #4CAF50, #2E7D32, #66BB6A);
+            background-size: 300% 100%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: workflowTitleShine 4s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes workflowTitleShine {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .workflow-title h2::before {
+            content: '⚡';
+            position: absolute;
+            left: -80px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3rem;
+            animation: workflowLightning 3s ease-in-out infinite;
+        }
+
+        .workflow-title h2::after {
+            content: '🚀';
+            position: absolute;
+            right: -80px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3rem;
+            animation: workflowRocket 3s ease-in-out infinite;
+        }
+
+        @keyframes workflowLightning {
+            0%, 100% { transform: translateY(-50%) rotate(0deg); }
+            50% { transform: translateY(-60%) rotate(10deg); }
+        }
+
+        @keyframes workflowRocket {
+            0%, 100% { transform: translateY(-50%) rotate(0deg); }
+            50% { transform: translateY(-40%) rotate(-10deg); }
+        }
+
+        .workflow-subtitle {
+            font-size: 1.3rem;
+            color: #B0BEC5;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            text-align: center;
+            position: relative;
+            animation: workflowSubtitleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes workflowSubtitleGlow {
+            0%, 100% { text-shadow: 0 0 10px rgba(76, 175, 80, 0.3); }
+            50% { text-shadow: 0 0 25px rgba(76, 175, 80, 0.6); }
+        }
+
+        .steps-flow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+            position: relative;
+        }
+
+        .step-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border: 2px solid rgba(76, 175, 80, 0.3);
+            border-radius: 25px;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(20px);
+            animation: stepCardFloat 6s ease-in-out infinite;
+        }
+
+        .step-card:nth-child(1) { animation-delay: 0s; }
+        .step-card:nth-child(2) { animation-delay: 2s; }
+        .step-card:nth-child(3) { animation-delay: 4s; }
+
+        @keyframes stepCardFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .step-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            border-color: rgba(76, 175, 80, 0.8);
+            box-shadow: 0 25px 80px rgba(76, 175, 80, 0.3);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.15), rgba(76, 175, 80, 0.1));
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, rgba(76, 175, 80, 0.1), transparent 30%);
+            animation: stepCardRotate 8s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .step-card:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes stepCardRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .step-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.6s ease;
+        }
+
+        .step-card:hover::after {
+            left: 100%;
+        }
+
+        .step-number {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin: 0 auto 2rem;
+            color: white;
+            box-shadow: 0 15px 40px rgba(76, 175, 80, 0.4);
+            position: relative;
+            animation: stepNumberPulse 3s ease-in-out infinite;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes stepNumberPulse {
+            0%, 100% { 
+                box-shadow: 0 15px 40px rgba(76, 175, 80, 0.4);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 20px 60px rgba(76, 175, 80, 0.6);
+                transform: scale(1.05);
+            }
+        }
+
+        .step-number:hover {
+            transform: scale(1.15) rotateY(180deg);
+            box-shadow: 0 25px 80px rgba(76, 175, 80, 0.8);
+        }
+
+        .step-number::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px solid rgba(76, 175, 80, 0.3);
+            border-radius: 50%;
+            animation: stepNumberRing 2s ease-in-out infinite;
+        }
+
+        @keyframes stepNumberRing {
+            0%, 100% { 
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% { 
+                transform: scale(1.2);
+                opacity: 0.8;
+            }
+        }
+
+        .step-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            animation: stepIconFloat 4s ease-in-out infinite;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .step-icon:hover {
+            transform: scale(1.2) rotate(10deg);
+            filter: drop-shadow(0 10px 20px rgba(76, 175, 80, 0.5));
+        }
+
+        @keyframes stepIconFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .step-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            position: relative;
+            z-index: 2;
+            animation: stepTitleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes stepTitleGlow {
+            0%, 100% { 
+                text-shadow: 0 0 20px rgba(76, 175, 80, 0.3);
+                color: #ffffff;
+            }
+            50% { 
+                text-shadow: 0 0 40px rgba(76, 175, 80, 0.6);
+                color: #E8F5E8;
+            }
+        }
+
+        .step-description {
+            color: #B0BEC5;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Connecting Flow Lines */
+        .flow-connector {
+            position: absolute;
+            top: 50%;
+            right: -1.5rem;
+            width: 3rem;
+            height: 4px;
+            background: linear-gradient(90deg, #4CAF50, #66BB6A);
+            border-radius: 2px;
+            animation: flowPulse 2s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .flow-connector::after {
+            content: '→';
+            position: absolute;
+            right: -1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4CAF50;
+            font-size: 1.5rem;
+            font-weight: bold;
+            animation: arrowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes flowPulse {
+            0%, 100% { 
+                background: linear-gradient(90deg, #4CAF50, #66BB6A);
+                transform: scaleX(1);
+            }
+            50% { 
+                background: linear-gradient(90deg, #66BB6A, #81C784);
+                transform: scaleX(1.1);
+            }
+        }
+
+        @keyframes arrowPulse {
+            0%, 100% { 
+                color: #4CAF50;
+                transform: translateY(-50%) scale(1);
+            }
+            50% { 
+                color: #81C784;
+                transform: translateY(-50%) scale(1.2);
+            }
+        }
+
+        /* Progressive activation animation */
+        .step-card.active {
+            border-color: rgba(76, 175, 80, 1);
+            background: linear-gradient(145deg, rgba(76, 175, 80, 0.2), rgba(76, 175, 80, 0.1));
+            box-shadow: 0 30px 100px rgba(76, 175, 80, 0.5);
+        }
+
+        .step-card.active .step-number {
+            background: linear-gradient(135deg, #81C784, #4CAF50);
+            box-shadow: 0 25px 80px rgba(76, 175, 80, 0.8);
+            animation: activeStepPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes activeStepPulse {
+            0%, 100% { transform: scale(1) rotateZ(0deg); }
+            50% { transform: scale(1.1) rotateZ(5deg); }
+        }
+
+        /* Interactive elements */
+        .step-interaction {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover .step-interaction {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-10px);
+        }
+
+        .interaction-btn {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.5);
+            border-radius: 25px;
+            padding: 0.8rem 1.5rem;
+            color: #4CAF50;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .interaction-btn:hover {
+            background: rgba(76, 175, 80, 0.4);
+            transform: scale(1.05);
+            color: #ffffff;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 4rem auto 0;
+        }
+
+        .stat-item {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #4CAF50;
+            margin-bottom: 0.5rem;
+            animation: countUp 2s ease-out;
+        }
+
+        .stat-label {
+            color: #B0BEC5;
+            font-size: 1.1rem;
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* App Showcase */
+        .app-showcase {
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(46, 125, 50, 0.05));
+        }
+
+        .showcase-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .scanning-mockup {
+            position: relative;
+            width: 320px;
+            height: 640px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
+            border-radius: 45px;
+            padding: 8px;
+            box-shadow: 
+                0 0 0 2px #333,
+                0 0 0 4px #1a1a1a,
+                0 25px 80px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: floatPhone2 8s ease-in-out infinite;
+            overflow: hidden;
+        }
+
+        @keyframes floatPhone2 {
+            0%, 100% { transform: translateY(0px) rotateY(3deg) rotateX(-2deg); }
+            50% { transform: translateY(-15px) rotateY(-2deg) rotateX(3deg); }
+        }
+
+        .scanning-mockup::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 5px;
+            background: #333;
+            border-radius: 3px;
+            z-index: 10;
+        }
+
+        .scanning-interface {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #000, #0a0a0a);
+            border-radius: 37px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .camera-viewfinder {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 60% 40%, rgba(76, 175, 80, 0.1), transparent 60%),
+                linear-gradient(135deg, #1a1a1a, #0a0a0a);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .camera-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="scan-grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%234CAF50" stroke-width="0.5" opacity="0.3"/></pattern></defs><rect width="100" height="100" fill="url(%23scan-grid)"/></svg>');
+            opacity: 0.3;
+            animation: gridPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes gridPulse {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.4; }
+        }
+
+        .scan-frame {
+            position: absolute;
+            top: 30%;
+            left: 10%;
+            width: 80%;
+            height: 40%;
+            border: 3px solid #4CAF50;
+            border-radius: 20px;
+            box-shadow: 
+                0 0 20px rgba(76, 175, 80, 0.5),
+                inset 0 0 20px rgba(76, 175, 80, 0.1);
+            animation: scanFrame 3s ease-in-out infinite;
+        }
+
+        @keyframes scanFrame {
+            0%, 100% { 
+                border-color: #4CAF50;
+                box-shadow: 0 0 20px rgba(76, 175, 80, 0.5), inset 0 0 20px rgba(76, 175, 80, 0.1);
+            }
+            50% { 
+                border-color: #66BB6A;
+                box-shadow: 0 0 30px rgba(76, 175, 80, 0.8), inset 0 0 30px rgba(76, 175, 80, 0.2);
+            }
+        }
+
+        .scan-corners {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .corner {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #4CAF50;
+        }
+
+        .corner.top-left {
+            top: -3px;
+            left: -3px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .corner.top-right {
+            top: -3px;
+            right: -3px;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .corner.bottom-left {
+            bottom: -3px;
+            left: -3px;
+            border-right: none;
+            border-top: none;
+        }
+
+        .corner.bottom-right {
+            bottom: -3px;
+            right: -3px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .product-label {
+            position: absolute;
+            top: 35%;
+            left: 15%;
+            width: 70%;
+            height: 30%;
+            background: linear-gradient(145deg, #f8f8f8, #e8e8e8);
+            border-radius: 10px;
+            padding: 0.8rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            animation: labelFloat 4s ease-in-out infinite;
+            font-family: 'Arial', sans-serif;
+        }
+
+        @keyframes labelFloat {
+            0%, 100% { transform: rotateX(5deg) rotateY(-2deg) scale(1); }
+            50% { transform: rotateX(-2deg) rotateY(3deg) scale(1.02); }
+        }
+
+        .label-content {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .brand-name {
+            font-size: 0.7rem;
+            color: #2E7D32;
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+            text-align: center;
+        }
+
+        .ingredients-text {
+            font-size: 0.5rem;
+            color: #333;
+            line-height: 1.1;
+            position: relative;
+        }
+
+        .ingredient-line {
+            margin-bottom: 0.2rem;
+            position: relative;
+            opacity: 0.7;
+        }
+
+        .ocr-detection {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .scanning-beam {
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(76, 175, 80, 0.3) 20%, 
+                rgba(76, 175, 80, 1) 50%, 
+                rgba(76, 175, 80, 0.3) 80%, 
+                transparent 100%);
+            top: 0;
+            animation: scanBeam 3s ease-in-out infinite;
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+        }
+
+        @keyframes scanBeam {
+            0% { 
+                top: 10%; 
+                opacity: 0; 
+                transform: scaleX(0.5);
+            }
+            10% { 
+                opacity: 1; 
+                transform: scaleX(1);
+            }
+            90% { 
+                opacity: 1; 
+                transform: scaleX(1);
+            }
+            100% { 
+                top: 90%; 
+                opacity: 0; 
+                transform: scaleX(0.5);
+            }
+        }
+
+        .text-detection-box {
+            position: absolute;
+            border: 2px solid #4CAF50;
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 3px;
+            opacity: 0;
+            transform: scale(0.8);
+            animation: detectText 4s ease-in-out infinite;
+            box-shadow: 0 0 8px rgba(76, 175, 80, 0.4);
+        }
+
+        @keyframes detectText {
+            0%, 15% { 
+                opacity: 0; 
+                transform: scale(0.8); 
+                border-color: transparent;
+            }
+            20%, 80% { 
+                opacity: 0.8; 
+                transform: scale(1); 
+                border-color: #4CAF50;
+            }
+            85%, 100% { 
+                opacity: 0; 
+                transform: scale(1.1); 
+                border-color: #66BB6A;
+            }
+        }
+
+        .detection-1 {
+            top: 25%;
+            left: 8%;
+            width: 84%;
+            height: 15%;
+            animation-delay: 0.5s;
+        }
+
+        .detection-2 {
+            top: 42%;
+            left: 12%;
+            width: 76%;
+            height: 12%;
+            animation-delay: 1.2s;
+        }
+
+        .detection-3 {
+            top: 56%;
+            left: 15%;
+            width: 70%;
+            height: 10%;
+            animation-delay: 1.8s;
+        }
+
+        .detection-4 {
+            top: 68%;
+            left: 10%;
+            width: 65%;
+            height: 10%;
+            animation-delay: 2.5s;
+        }
+
+        .ingredient-highlight {
+            background: rgba(76, 175, 80, 0.3);
+            border-radius: 2px;
+            padding: 0 2px;
+            animation: ingredientFound 0.8s ease-out;
+            display: inline;
+        }
+
+        @keyframes ingredientFound {
+            0% { 
+                background: rgba(255, 215, 0, 0.6);
+                transform: scale(1.1);
+            }
+            50% { 
+                background: rgba(76, 175, 80, 0.5);
+                transform: scale(1.05);
+            }
+            100% { 
+                background: rgba(76, 175, 80, 0.3);
+                transform: scale(1);
+            }
+        }
+
+        .scan-progress {
+            position: absolute;
+            bottom: 15%;
+            left: 8%;
+            right: 8%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 1.2rem;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .progress-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .scanning-dots {
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .scanning-dot {
+            width: 6px;
+            height: 6px;
+            background: #4CAF50;
+            border-radius: 50%;
+            animation: scanDot 1.2s ease-in-out infinite;
+        }
+
+        .scanning-dot:nth-child(2) { animation-delay: 0.2s; }
+        .scanning-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes scanDot {
+            0%, 60%, 100% { 
+                opacity: 0.3; 
+                transform: scale(1); 
+            }
+            30% { 
+                opacity: 1; 
+                transform: scale(1.4); 
+            }
+        }
+
+        .progress-text {
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #66BB6A, #4CAF50);
+            background-size: 200% 100%;
+            border-radius: 3px;
+            animation: progressFill 5s ease-in-out infinite;
+        }
+
+        @keyframes progressFill {
+            0% { 
+                width: 0%; 
+                background-position: 0% 50%;
+            }
+            20% { 
+                width: 25%; 
+                background-position: 100% 50%;
+            }
+            40% { 
+                width: 50%; 
+                background-position: 0% 50%;
+            }
+            60% { 
+                width: 75%; 
+                background-position: 100% 50%;
+            }
+            80% { 
+                width: 95%; 
+                background-position: 0% 50%;
+            }
+            100% { 
+                width: 100%; 
+                background-position: 100% 50%;
+            }
+        }
+
+        .live-analysis {
+            font-size: 0.75rem;
+            color: #E0E0E0;
+        }
+
+        .analysis-step {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.4rem;
+            opacity: 0;
+            transform: translateX(-15px);
+            animation: fadeInStep 0.6s ease forwards;
+        }
+
+        .analysis-step:nth-child(1) { animation-delay: 1.5s; }
+        .analysis-step:nth-child(2) { animation-delay: 2.2s; }
+        .analysis-step:nth-child(3) { animation-delay: 2.8s; }
+        .analysis-step:nth-child(4) { animation-delay: 3.5s; }
+        .analysis-step:nth-child(5) { animation-delay: 4.2s; }
+
+        @keyframes fadeInStep {
+            from { 
+                opacity: 0; 
+                transform: translateX(-15px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0); 
+            }
+        }
+
+        .ingredient-name {
+            font-weight: 500;
+        }
+
+        .safety-badge {
+            padding: 0.2rem 0.6rem;
+            border-radius: 8px;
+            font-size: 0.65rem;
+            font-weight: bold;
+            animation: badgeAppear 0.4s ease-out;
+        }
+
+        @keyframes badgeAppear {
+            from { 
+                opacity: 0; 
+                transform: scale(0.8); 
+            }
+            to { 
+                opacity: 1; 
+                transform: scale(1); 
+            }
+        }
+
+        .badge-safe { 
+            background: rgba(76, 175, 80, 0.2); 
+            color: #4CAF50; 
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+        
+        .badge-beneficial { 
+            background: rgba(33, 150, 243, 0.2); 
+            color: #2196F3; 
+            border: 1px solid rgba(33, 150, 243, 0.3);
+        }
+        
+        .badge-monitor { 
+            background: rgba(255, 152, 0, 0.2); 
+            color: #FF9800; 
+            border: 1px solid rgba(255, 152, 0, 0.3);
+        }
+
+        .processing-indicator {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #4CAF50;
+            font-size: 0.7rem;
+            opacity: 0;
+            animation: processingPulse 2s ease-in-out infinite;
+        }
+
+        /* Trust Badge Animations */
+        .trust-badge-title {
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            text-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+            animation: trustGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes trustGlow {
+            0%, 100% { 
+                color: #ffffff;
+                text-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+                transform: scale(1);
+            }
+            50% { 
+                color: #4CAF50;
+                text-shadow: 0 0 20px rgba(76, 175, 80, 0.8);
+                transform: scale(1.02);
+            }
+        }
+
+        .certified-title {
+            font-weight: bold;
+            color: #ffffff;
+            font-size: 1.3rem;
+            text-shadow: 0 0 15px rgba(76, 175, 80, 0.7);
+            animation: certifiedPulse 2s ease-in-out infinite;
+            background: linear-gradient(135deg, #ffffff, #4CAF50, #ffffff);
+            background-size: 200% 100%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: certifiedShine 3s ease-in-out infinite;
+        }
+
+        @keyframes certifiedShine {
+            0%, 100% { 
+                background-position: 0% 50%;
+                filter: drop-shadow(0 0 8px rgba(76, 175, 80, 0.6));
+            }
+            50% { 
+                background-position: 100% 50%;
+                filter: drop-shadow(0 0 15px rgba(76, 175, 80, 0.9));
+            }
+        }
+
+        .trust-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(27, 54, 93, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            animation: trustCardFloat 4s ease-in-out infinite;
+        }
+
+        .trust-card:nth-child(1) { animation-delay: 0s; }
+        .trust-card:nth-child(2) { animation-delay: 0.5s; }
+        .trust-card:nth-child(3) { animation-delay: 1s; }
+        .trust-card:nth-child(4) { animation-delay: 1.5s; }
+
+        @keyframes trustCardFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .trust-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(76, 175, 80, 0.5);
+            box-shadow: 0 15px 40px rgba(76, 175, 80, 0.2);
+        }
+
+        .trust-card:hover .trust-badge-title {
+            animation: trustGlowIntense 0.5s ease-in-out;
+        }
+
+        @keyframes trustGlowIntense {
+            0%, 100% { 
+                color: #ffffff;
+                text-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+            }
+            50% { 
+                color: #66BB6A;
+                text-shadow: 0 0 25px rgba(76, 175, 80, 1);
+            }
+        }
+
+        .camera-controls {
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 2rem;
+            z-index: 10;
+        }
+
+        .control-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .showcase-content h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+        }
+
+        .showcase-content p {
+            font-size: 1.2rem;
+            color: #B0BEC5;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: #E0E0E0;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            background: #4CAF50;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        @keyframes cameraLens {
+            0%, 100% { 
+                background: radial-gradient(circle, #1a1a1a, #333);
+                transform: translateX(-50%) scale(1);
+            }
+            50% { 
+                background: radial-gradient(circle, #1a1a1a, #4CAF50);
+                transform: translateX(-50%) scale(1.1);
+            }
+        }
+
+        /* Download Section */
+        .download-section {
+            padding: 8rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+        }
+
+        .download-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .download-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .download-subtitle {
+            font-size: 1.3rem;
+            color: #B0BEC5;
+            margin-bottom: 3rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #4CAF50;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #B0BEC5;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-section a:hover {
+            color: #4CAF50;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #666;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .cursor-dot, .cursor-ring, .cursor-trail {
+                display: none;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .phone-mockup {
+                width: 280px;
+                height: 560px;
+                transform: none !important;
+                margin: 4rem auto 0;
+            }
+
+            .phone-mockup:hover {
+                transform: translateY(-10px) scale(1.02) !important;
+            }
+
+            .hero {
+                padding: 110px 2rem 0;
+            }
+
+            .showcase-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+            }
+
+            .scanning-mockup {
+                width: 280px;
+                height: 560px;
+                transform: none !important;
+                margin: 0 auto;
+            }
+
+            .scanning-mockup:hover {
+                transform: translateY(-15px) scale(1.03) !important;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .advantage-card .feature-title {
+                font-size: 1.1rem;
+            }
+
+            /* Disable complex animations on mobile for performance */
+            .phone-mockup,
+            .scanning-mockup {
+                animation-duration: 8s;
+            }
+
+            .scan-area::before,
+            .camera-overlay {
+                animation-duration: 4s;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .phone-mockup {
+                width: 250px;
+                height: 500px;
+                margin: 3rem auto 0;
+            }
+
+            .scanning-mockup {
+                width: 250px;
+                height: 500px;
+            }
+
+            .app-interface {
+                padding: 15px;
+            }
+
+            .hero {
+                padding: 100px 1rem 0;
+            }
+
+            .features, .how-it-works, .download-section {
+                padding: 4rem 1rem;
+            }
+
+            .showcase-container {
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='shield-gradient' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%234CAF50'/%3E%3Cstop offset='100%25' style='stop-color:%232E7D32'/%3E%3C/linearGradient%3E%3ClinearGradient id='check-gradient' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2381C784'/%3E%3Cstop offset='100%25' style='stop-color:%234CAF50'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M60 10 L20 25 L20 55 C20 80 40 95 60 100 C80 95 100 80 100 55 L100 25 Z' fill='url(%23shield-gradient)' stroke='%23ffffff' stroke-width='1' opacity='0.95'/%3E%3Crect x='45' y='35' width='30' height='8' rx='4' fill='white'/%3E%3Crect x='52' y='28' width='8' height='30' rx='4' fill='white'/%3E%3Cpath d='M35 60 L50 75 L85 40' stroke='url(%23check-gradient)' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" alt="TruWell AI - Health Safety Scanner">
+                <span>TruWell AI</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#download">Download</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-title-container">
+                <h1 id="hero-title" class="hero-text-glow"></h1>
+            </div>
+            <p class="hero-subtitle">The Future of Product Safety Starts Here</p>
+            <p class="hero-description">
+                Scan Well, Know Well, Choose Well. In a world where 94% of products labeled "natural" contain hidden allergens, TruWell AI™ is your personalized health guardian powered by cutting-edge AI and clinical-grade accuracy.
+            </p>
+            
+            <div class="cta-buttons">
+                <a href="#download" class="btn btn-primary">
+                    <span>📱</span> Download Now
+                </a>
+                <a href="#features" class="btn btn-secondary">
+                    <span>🔍</span> Explore Features
+                </a>
+            </div>
+
+            <div class="app-store-buttons">
+                <a href="#" class="app-store-btn">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z'/%3E%3C/svg%3E" alt="App Store">
+                    <div>
+                        <div style="font-size: 0.8rem; opacity: 0.8;">Download on the</div>
+                        <div style="font-weight: bold;">App Store</div>
+                    </div>
+                </a>
+                <a href="#" class="app-store-btn">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z'/%3E%3C/svg%3E" alt="Google Play">
+                    <div>
+                        <div style="font-size: 0.8rem; opacity: 0.8;">Get it on</div>
+                        <div style="font-weight: bold;">Google Play</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="phone-mockup interactive-hover">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <div>9:41</div>
+                        <div style="display: flex; gap: 5px; align-items: center;">
+                            <div style="width: 18px; height: 10px; border: 1px solid #fff; border-radius: 2px; position: relative;">
+                                <div style="width: 80%; height: 100%; background: #4CAF50; border-radius: 1px;"></div>
+                            </div>
+                            <div style="font-size: 12px;">📶</div>
+                            <div style="font-size: 12px;">📳</div>
+                        </div>
+                    </div>
+                    
+                    <div class="app-interface">
+                        <div class="app-header">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='shield-gradient' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%234CAF50'/%3E%3Cstop offset='100%25' style='stop-color:%232E7D32'/%3E%3C/linearGradient%3E%3ClinearGradient id='check-gradient' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2381C784'/%3E%3Cstop offset='100%25' style='stop-color:%234CAF50'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M60 10 L20 25 L20 55 C20 80 40 95 60 100 C80 95 100 80 100 55 L100 25 Z' fill='url(%23shield-gradient)' stroke='%23ffffff' stroke-width='1' opacity='0.95'/%3E%3Crect x='45' y='35' width='30' height='8' rx='4' fill='white'/%3E%3Crect x='52' y='28' width='8' height='30' rx='4' fill='white'/%3E%3Cpath d='M35 60 L50 75 L85 40' stroke='url(%23check-gradient)' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" alt="TruWell AI">
+                            <div>
+                                <div style="font-weight: bold; color: #4CAF50; font-size: 1.1rem;">TruWell AI</div>
+                                <div style="font-size: 0.8rem; opacity: 0.7; color: #B0BEC5;">Smart Health Scanner</div>
+                            </div>
+                            <div class="interactive-btn">
+                                <div style="font-size: 1.2rem;">⚙️</div>
+                            </div>
+                        </div>
+                        
+                        <div class="scan-area">
+                            <div class="scan-animation"></div>
+                            <div class="scan-icon">📷</div>
+                            <div class="scan-text">
+                                <div style="color: #4CAF50; font-weight: bold; font-size: 1.1rem; margin-bottom: 0.5rem;">Point camera at product</div>
+                                <div style="color: #B0BEC5; font-size: 0.9rem;">AI analysis in seconds</div>
+                                <div style="background: rgba(76, 175, 80, 0.1); border: 1px solid rgba(76, 175, 80, 0.3); border-radius: 20px; padding: 0.75rem; margin-top: 1rem; display: inline-block;">
+                                    <div style="font-size: 0.8rem; color: #4CAF50;">✨ Smart OCR Active</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="safety-score">
+                            <div class="score-icon">✅</div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: bold; color: #4CAF50; font-size: 1.2rem; margin-bottom: 0.25rem;">SAFE</div>
+                                <div style="font-size: 0.9rem; opacity: 0.8; color: #E0E0E0;">Personalized for your profile</div>
+                                <div style="font-size: 0.8rem; color: #B0BEC5; margin-top: 0.5rem;">⭐ 4.8/5 Community Rating</div>
+                            </div>
+                            <div style="text-align: right; color: #4CAF50;">
+                                <div style="font-size: 1.5rem; font-weight: bold;">92%</div>
+                                <div style="font-size: 0.7rem; opacity: 0.8;">Safety Score</div>
+                            </div>
+                        </div>
+                        
+                        <div class="ingredient-list">
+                            <div style="font-weight: bold; color: #ffffff; margin-bottom: 0.75rem; font-size: 0.9rem;">Key Ingredients</div>
+                            <div class="ingredient-item">
+                                <span style="font-size: 0.8rem; color: #E0E0E0;">Vitamin E</span>
+                                <span class="risk-indicator risk-low">Safe</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <span style="font-size: 0.8rem; color: #E0E0E0;">Aloe Vera</span>
+                                <span class="risk-indicator risk-low">Beneficial</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <span style="font-size: 0.8rem; color: #E0E0E0;">Fragrance</span>
+                                <span class="risk-indicator risk-medium">Monitor</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Health Crisis Section -->
+    <section class="health-crisis" style="padding: 8rem 2rem; background: linear-gradient(135deg, rgba(76, 175, 80, 0.05), rgba(46, 125, 50, 0.02));">
+        <div style="max-width: 1400px; margin: 0 auto; text-align: center;">
+            <h2 class="section-title">The Health Crisis We're Solving</h2>
+            <p class="section-subtitle">In a world where consumers deserve better tools to navigate health risks</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin: 4rem 0 6rem 0;">
+                <div style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05)); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 2rem; transition: all 0.3s ease;" class="crisis-card">
+                    <div style="font-size: 3rem; font-weight: 900; color: #FF5722; margin-bottom: 1rem;">94%</div>
+                    <div style="color: #B0BEC5; line-height: 1.6;">Products labeled 'natural' contain hidden allergens</div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05)); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 2rem; transition: all 0.3s ease;" class="crisis-card">
+                    <div style="font-size: 3rem; font-weight: 900; color: #FF9800; margin-bottom: 1rem;">11M</div>
+                    <div style="color: #B0BEC5; line-height: 1.6;">Lives lost annually to diet-related diseases</div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05)); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 2rem; transition: all 0.3s ease;" class="crisis-card">
+                    <div style="font-size: 3rem; font-weight: 900; color: #4CAF50; margin-bottom: 1rem;">59%</div>
+                    <div style="color: #B0BEC5; line-height: 1.6;">Diagnostic accuracy vs 34% for unassisted doctors</div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05)); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 2rem; transition: all 0.3s ease;" class="crisis-card">
+                    <div style="font-size: 3rem; font-weight: 900; color: #2196F3; margin-bottom: 1rem;">+60</div>
+                    <div style="color: #B0BEC5; line-height: 1.6;">NPS Score - Higher than 95% of healthcare apps</div>
+                </div>
+            </div>
+            
+            <h2 class="section-title">Why TruWell AI™ Wins</h2>
+            <p class="section-subtitle">While competitors offer generic advice, TruWell leverages cutting-edge AI for clinician-level accuracy.</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 4rem;">
+                <div style="background: linear-gradient(135deg, rgba(76, 175, 80, 0.15), rgba(76, 175, 80, 0.05)); border: 2px solid rgba(76, 175, 80, 0.3); border-radius: 20px; padding: 2rem; transition: all 0.3s ease;" class="advantage-card">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div style="background: #4CAF50; color: white; padding: 0.5rem 1rem; border-radius: 25px; font-weight: bold; font-size: 0.9rem;">✅ Safe</div>
+                        <div style="font-size: 1.3rem; font-weight: 700; color: #ffffff;">AI-Powered Precision</div>
+                    </div>
+                    <div style="color: #E0E0E0; line-height: 1.6;">Scan anything from food labels to skincare ingredients in seconds using OCR and barcode recognition.</div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(255, 193, 7, 0.15), rgba(255, 193, 7, 0.05)); border: 2px solid rgba(255, 193, 7, 0.3); border-radius: 20px; padding: 2rem; transition: all 0.3s ease;" class="advantage-card">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div style="background: #FF9800; color: white; padding: 0.5rem 1rem; border-radius: 25px; font-weight: bold; font-size: 0.9rem;">⚠️ Moderate</div>
+                        <div style="font-size: 1.3rem; font-weight: 700; color: #ffffff;">Hyper-Personalized Protection</div>
+                    </div>
+                    <div style="color: #E0E0E0; line-height: 1.6;">Risk scores that adapt to your unique health profile, allergies, and medical conditions.</div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(244, 67, 54, 0.15), rgba(244, 67, 54, 0.05)); border: 2px solid rgba(244, 67, 54, 0.3); border-radius: 20px; padding: 2rem; transition: all 0.3s ease;" class="advantage-card">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div style="background: #F44336; color: white; padding: 0.5rem 1rem; border-radius: 25px; font-weight: bold; font-size: 0.9rem;">🔴 Avoid</div>
+                        <div style="font-size: 1.3rem; font-weight: 700; color: #ffffff;">Community-Driven Insights</div>
+                    </div>
+                    <div style="color: #E0E0E0; line-height: 1.6;">Over 1 million user-submitted scans fuel our growing database of real-world reactions.</div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(33, 150, 243, 0.15), rgba(33, 150, 243, 0.05)); border: 2px solid rgba(33, 150, 243, 0.3); border-radius: 20px; padding: 2rem; transition: all 0.3s ease;" class="advantage-card">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div style="background: #2196F3; color: white; padding: 0.5rem 1rem; border-radius: 25px; font-weight: bold; font-size: 0.9rem;">👨‍⚕️ Expert</div>
+                        <div style="font-size: 1.3rem; font-weight: 700; color: #ffffff;">Expert Access</div>
+                    </div>
+                    <div style="color: #E0E0E0; line-height: 1.6;">One-click consultations with dermatologists, toxicologists, and nutritionists.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Revolutionary AI-Powered Features</h2>
+        <p class="section-subtitle">TruWell AI™ combines cutting-edge technology with personalized health insights to deliver clinical-level accuracy in product safety analysis.</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3 class="feature-title">AI-Powered Precision</h3>
+                <p class="feature-description">Advanced OCR and barcode scanning with NLP and transformer models fine-tuned on medical databases. Analyze any product in seconds with 59% diagnostic accuracy - superior to unassisted doctors at 34%.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3 class="feature-title">Hyper-Personalized Protection</h3>
+                <p class="feature-description">Tailored risk scores based on your unique health profile, allergies, pregnancy status, and chronic conditions. Get alerts for ingredients others miss, like parabens for hormone-sensitive conditions.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3 class="feature-title">Global Regulatory Intelligence</h3>
+                <p class="feature-description">Real-time updates from FDA, EPA, EU, and WHO databases ensure you're always protected against emerging health threats. No more outdated static lists.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🚦</div>
+                <h3 class="feature-title">Color-Coded Safety Scores</h3>
+                <p class="feature-description">Instantly understand product safety with our traffic light system: Safe ✅, Moderate ⚠️, or Avoid 🔴. Detailed breakdowns of carcinogens, allergens, and long-term risks included.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3 class="feature-title">Community-Driven Insights</h3>
+                <p class="feature-description">Access verified reviews from over 1 million user scans. Get crowdsourced alerts like "87 reports of joint pain linked to NutriMax Energy Bar" tagged to specific health profiles.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3 class="feature-title">Smart Alternatives</h3>
+                <p class="feature-description">Find safer, cheaper, or greener substitutes with price comparisons, ratings, and direct purchase links. Filter by budget, sustainability, and health priorities.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Trust Section -->
+    <section style="padding: 6rem 2rem; background: linear-gradient(135deg, rgba(27, 54, 93, 0.05), rgba(76, 175, 80, 0.02));">
+        <div style="max-width: 1400px; margin: 0 auto; text-align: center;">
+            <h2 class="section-title">Trusted by Healthcare Professionals</h2>
+            <p class="section-subtitle">Clinical-grade accuracy backed by medical expertise and regulatory compliance</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin: 4rem 0;">
+                <div class="trust-card">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">🏥</div>
+                    <div class="trust-badge-title">FDA Registered</div>
+                    <div style="color: #B0BEC5; font-size: 0.9rem;">Compliant with FDA regulations for health applications</div>
+                </div>
+                
+                <div class="trust-card">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">🔒</div>
+                    <div class="trust-badge-title">HIPAA Compliant</div>
+                    <div style="color: #B0BEC5; font-size: 0.9rem;">Your health data is protected with medical-grade security</div>
+                </div>
+                
+                <div class="trust-card">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">⚕️</div>
+                    <div class="trust-badge-title">Medical Advisory Board</div>
+                    <div style="color: #B0BEC5; font-size: 0.9rem;">Guided by dermatologists, toxicologists, and nutritionists</div>
+                </div>
+                
+                <div class="trust-card">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">🌍</div>
+                    <div class="trust-badge-title">Global Standards</div>
+                    <div style="color: #B0BEC5; font-size: 0.9rem;">Meets EU, WHO, and international safety regulations</div>
+                </div>
+            </div>
+            
+            <div class="certification-container">
+                <div class="floating-particles">
+                    <div class="cert-particle"></div>
+                    <div class="cert-particle"></div>
+                    <div class="cert-particle"></div>
+                    <div class="cert-particle"></div>
+                    <div class="cert-particle"></div>
+                    <div class="cert-particle"></div>
+                    <div class="cert-particle"></div>
+                    <div class="cert-particle"></div>
+                </div>
+                
+                <div class="cert-header">
+                    <div class="cert-title-main">TruWell AI™ Certified</div>
+                    <div class="cert-subtitle">Clinical-Grade Health Safety Analysis</div>
+                </div>
+                
+                <div class="cert-quote">
+                    "TruWell AI™ represents the <span class="quote-highlight">gold standard</span> in ingredient safety analysis, combining <span class="quote-highlight">medical expertise</span> with cutting-edge AI technology to protect your health."
+                </div>
+                
+                <div class="cert-signature">- Dr. Sarah Chen, Chief Medical Officer</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="steps-container">
+            <h2 class="section-title">How TruWell AI™ Works</h2>
+            <p class="section-subtitle">Three simple steps to transform your shopping experience and protect your health</p>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Scan & Capture</h3>
+                    <p class="step-description">Point your camera at any product label or scan the barcode. Our advanced OCR technology instantly captures and processes ingredient information with clinical precision.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">AI Analysis</h3>
+                    <p class="step-description">Our proprietary AI, trained on medical journals and regulatory databases, analyzes ingredients against your personal health profile in seconds. Get personalized risk assessments others miss.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Choose Better</h3>
+                    <p class="step-description">Receive color-coded safety scores, detailed risk breakdowns, and smart alternatives. Make informed decisions with confidence, backed by community insights and expert recommendations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Showcase -->
+    <section class="app-showcase">
+        <div class="showcase-container">
+            <div class="showcase-content">
+                <h2>Live Product Scanning</h2>
+                <p>Experience real-time ingredient analysis with our advanced OCR technology. Simply point your camera at any product label and watch as TruWell AI instantly identifies ingredients, cross-references them with your health profile, and provides personalized safety recommendations.</p>
+                
+                <ul class="feature-list">
+                    <li>Real-time OCR text recognition with 99.2% accuracy</li>
+                    <li>Instant ingredient identification and parsing</li>
+                    <li>Live safety analysis as you scan in 0.3 seconds</li>
+                    <li>Visual highlighting of detected text regions</li>
+                    <li>Progress tracking with smart AI animations</li>
+                    <li>Immediate risk assessment and safety alerts</li>
+                </ul>
+                
+                <div style="background: rgba(76, 175, 80, 0.1); border: 1px solid #4CAF50; border-radius: 15px; padding: 1.5rem; margin: 2rem 0;">
+                    <h4 style="color: #4CAF50; margin-bottom: 1rem;">🚀 Advanced AI Features:</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: 0.9rem; color: #E0E0E0;">
+                        <div>• 99.2% OCR Accuracy</div>
+                        <div>• 0.3s Analysis Speed</div>
+                        <div>• 50+ Languages Supported</div>
+                        <div>• Works in Low Light</div>
+                        <div>• Real-time Text Parsing</div>
+                        <div>• Smart Ingredient Detection</div>
+                    </div>
+                </div>
+
+                <div class="cta-buttons">
+                    <a href="#download" class="btn btn-primary">
+                        <span>📱</span> Experience Live Scanning
+                    </a>
+                    <a href="#features" class="btn btn-secondary">
+                        <span>🔍</span> Learn More
+                    </a>
+                </div>
+            </div>
+
+            <div class="scanning-mockup interactive-hover">
+                <div class="scanning-interface">
+                    <div class="camera-viewfinder">
+                        <div class="camera-overlay"></div>
+                        
+                        <div class="camera-controls">
+                            <div class="control-btn">⚙️</div>
+                            <div class="control-btn">💡</div>
+                            <div class="control-btn">🔄</div>
+                        </div>
+                        
+                        <div class="scan-frame">
+                            <div class="scan-corners">
+                                <div class="corner top-left"></div>
+                                <div class="corner top-right"></div>
+                                <div class="corner bottom-left"></div>
+                                <div class="corner bottom-right"></div>
+                            </div>
+                            
+                            <div class="product-label">
+                                <div class="label-content">
+                                    <div class="brand-name">CeraVe Daily Moisturizer</div>
+                                    <div class="ingredients-text">
+                                        <div class="ingredient-line">
+                                            <strong>INGREDIENTS:</strong> <span class="ingredient-highlight" style="animation-delay: 1.5s;">Water</span>, <span class="ingredient-highlight" style="animation-delay: 2.1s;">Glycerin</span>, <span class="ingredient-highlight" style="animation-delay: 2.7s;">Caprylic/Capric</span>
+                                        </div>
+                                        <div class="ingredient-line">
+                                            Triglyceride, <span class="ingredient-highlight" style="animation-delay: 3.3s;">Cetearyl Alcohol</span>, <span class="ingredient-highlight" style="animation-delay: 3.9s;">Ceramide NP</span>,
+                                        </div>
+                                        <div class="ingredient-line">
+                                            Ceramide AP, Ceramide EOP, <span class="ingredient-highlight" style="animation-delay: 4.5s;">Fragrance</span>,
+                                        </div>
+                                        <div class="ingredient-line">
+                                            Carbomer, Dimethicone, Sodium Hyaluronate
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="processing-indicator">
+                                        🔍 Parsing Text...
+                                    </div>
+                                </div>
+                                
+                                <div class="ocr-detection">
+                                    <div class="scanning-beam"></div>
+                                    <div class="text-detection-box detection-1"></div>
+                                    <div class="text-detection-box detection-2"></div>
+                                    <div class="text-detection-box detection-3"></div>
+                                    <div class="text-detection-box detection-4"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="scan-progress">
+                            <div class="progress-header">
+                                <div class="scanning-dots">
+                                    <div class="scanning-dot"></div>
+                                    <div class="scanning-dot"></div>
+                                    <div class="scanning-dot"></div>
+                                </div>
+                                <div class="progress-text">AI Analyzing Ingredients...</div>
+                            </div>
+                            
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+                            
+                            <div class="live-analysis">
+                                <div class="analysis-step">
+                                    <span class="ingredient-name">💧 Water</span>
+                                    <span class="safety-badge badge-safe">Safe</span>
+                                </div>
+                                <div class="analysis-step">
+                                    <span class="ingredient-name">🧴 Glycerin</span>
+                                    <span class="safety-badge badge-beneficial">Beneficial</span>
+                                </div>
+                                <div class="analysis-step">
+                                    <span class="ingredient-name">🛡️ Ceramide NP</span>
+                                    <span class="safety-badge badge-safe">Safe</span>
+                                </div>
+                                <div class="analysis-step">
+                                    <span class="ingredient-name">🌸 Fragrance</span>
+                                    <span class="safety-badge badge-monitor">Monitor</span>
+                                </div>
+                                <div class="analysis-step">
+                                    <span class="ingredient-name">💎 Hyaluronic Acid</span>
+                                    <span class="safety-badge badge-beneficial">Beneficial</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="download-section" id="download">
+        <div class="download-container">
+            <h2 class="download-title">Ready to Transform How You Shop?</h2>
+            <p class="download-subtitle">Join 500,000+ users making safer choices every day. Download TruWell AI™ and start scanning smarter today.</p>
+            
+            <div class="app-store-buttons" style="justify-content: center; margin-bottom: 3rem;">
+                <a href="#" class="app-store-btn" style="font-size: 1.1rem; padding: 1.5rem 2rem;">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z'/%3E%3C/svg%3E" alt="App Store">
+                    <div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Download on the</div>
+                        <div style="font-weight: bold; font-size: 1.2rem;">App Store</div>
+                    </div>
+                </a>
+                <a href="#" class="app-store-btn" style="font-size: 1.1rem; padding: 1.5rem 2rem;">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z'/%3E%3C/svg%3E" alt="Google Play">
+                    <div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Get it on</div>
+                        <div style="font-weight: bold; font-size: 1.2rem;">Google Play</div>
+                    </div>
+                </a>
+            </div>
+            
+            <div style="background: rgba(76, 175, 80, 0.1); border: 1px solid #4CAF50; border-radius: 20px; padding: 2rem; margin-top: 3rem;">
+                <h3 style="color: #4CAF50; margin-bottom: 1rem;">🎯 Perfect for:</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; text-align: left;">
+                    <div>👨‍👩‍👧‍👦 Parents with children who have allergies</div>
+                    <div>🤱 Pregnant and nursing mothers</div>
+                    <div>🏃‍♀️ Health-conscious millennials</div>
+                    <div>🌱 Eco-conscious shoppers</div>
+                    <div>⚕️ People with chronic conditions</div>
+                    <div>💚 Wellness enthusiasts</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='shield-gradient' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%234CAF50'/%3E%3Cstop offset='100%25' style='stop-color:%232E7D32'/%3E%3C/linearGradient%3E%3ClinearGradient id='check-gradient' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2381C784'/%3E%3Cstop offset='100%25' style='stop-color:%234CAF50'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M60 10 L20 25 L20 55 C20 80 40 95 60 100 C80 95 100 80 100 55 L100 25 Z' fill='url(%23shield-gradient)' stroke='%23ffffff' stroke-width='1' opacity='0.95'/%3E%3Crect x='45' y='35' width='30' height='8' rx='4' fill='white'/%3E%3Crect x='52' y='28' width='8' height='30' rx='4' fill='white'/%3E%3Cpath d='M35 60 L50 75 L85 40' stroke='url(%23check-gradient)' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" style="width: 35px; height: 35px;">
+                    <h3 style="color: #4CAF50; margin: 0;">TruWell AI™</h3>
+                </div>
+                <p>Empowering health decisions with AI-powered product safety analysis. Scan well, know well, choose well.</p>
+                <div style="margin-top: 1rem;">
+                    <strong style="color: #4CAF50;">$18M Series A Funded</strong><br>
+                    <em style="opacity: 0.7;">Backed by leading healthcare and AI investors</em>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Product</h3>
+                <a href="#features">Features</a><br>
+                <a href="#how-it-works">How It Works</a><br>
+                <a href="#download">Download App</a><br>
+                <a href="#">API Documentation</a><br>
+                <a href="#">Pricing</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Company</h3>
+                <a href="#">About Us</a><br>
+                <a href="#">Investors</a><br>
+                <a href="#">Careers</a><br>
+                <a href="#">Press Kit</a><br>
+                <a href="#">Blog</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Support</h3>
+                <a href="#">Help Center</a><br>
+                <a href="#">Contact Support</a><br>
+                <a href="#">Privacy Policy</a><br>
+                <a href="#">Terms of Service</a><br>
+                <a href="#">GDPR Compliance</a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 TruWell AI™. All rights reserved. • Not medical advice—consult a professional. • Complies with GDPR, CCPA, and HIPAA standards.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particleCount = 15;
+            const body = document.body;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                body.appendChild(particle);
+            }
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.feature-card, .step-card, .stat-item, .crisis-card, .advantage-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Add hover effects for crisis and advantage cards
+        document.querySelectorAll('.crisis-card, .advantage-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+                this.style.boxShadow = '0 20px 40px rgba(76, 175, 80, 0.2)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+                this.style.boxShadow = 'none';
+            });
+        });
+
+        // Initialize particles
+        createParticles();
+
+        // Animated Hero Title
+        function createAnimatedTitle() {
+            const titleElement = document.getElementById('hero-title');
+            const titleText = "Empower Your Health Decisions with TruWell AI™";
+            const words = titleText.split(' ');
+            
+            titleElement.innerHTML = '';
+            
+            words.forEach((word, index) => {
+                const wordSpan = document.createElement('span');
+                wordSpan.className = 'typewriter-word';
+                wordSpan.style.animationDelay = `${index * 0.3}s`;
+                
+                // Special highlighting for key words
+                if (word === 'Empower' || word === 'Health' || word === 'TruWell' || word === 'AI™') {
+                    wordSpan.classList.add('word-highlight');
+                    wordSpan.style.animationDelay = `${index * 0.3 + 0.5}s`;
+                }
+                
+                wordSpan.textContent = word + ' ';
+                titleElement.appendChild(wordSpan);
+                
+                // Add particles around important words
+                if (word === 'TruWell' || word === 'AI™') {
+                    setTimeout(() => {
+                        createTitleParticles(wordSpan);
+                    }, (index * 300) + 1000);
+                }
+            });
+            
+            // Add blinking cursor at the end
+            setTimeout(() => {
+                const cursor = document.createElement('span');
+                cursor.className = 'dynamic-cursor';
+                titleElement.appendChild(cursor);
+                
+                // Remove cursor after 3 seconds
+                setTimeout(() => {
+                    if (cursor.parentNode) {
+                        cursor.style.animation = 'none';
+                        cursor.style.opacity = '0';
+                    }
+                }, 3000);
+            }, words.length * 300 + 500);
+        }
+
+        // Create floating particles around title words
+        function createTitleParticles(element) {
+            const rect = element.getBoundingClientRect();
+            const container = document.querySelector('.hero-title-container');
+            
+            for (let i = 0; i < 8; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'title-particle';
+                particle.style.left = Math.random() * rect.width + 'px';
+                particle.style.top = Math.random() * rect.height + 'px';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                particle.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                
+                container.appendChild(particle);
+                
+                // Remove particle after animation
+                setTimeout(() => {
+                    if (particle.parentNode) {
+                        particle.parentNode.removeChild(particle);
+                    }
+                }, 4000);
+            }
+        }
+
+        // Restart title animation every 10 seconds
+        function startTitleAnimation() {
+            createAnimatedTitle();
+            setInterval(createAnimatedTitle, 12000);
+        }
+
+        // Initialize title animation after page load
+        setTimeout(startTitleAnimation, 500);
+
+        // Cursor tracking effects
+        let cursor = { x: 0, y: 0 };
+        let followers = [];
+        let isMoving = false;
+
+        // Create cursor elements
+        const cursorDot = document.createElement('div');
+        cursorDot.className = 'cursor-dot';
+        document.body.appendChild(cursorDot);
+
+        const cursorRing = document.createElement('div');
+        cursorRing.className = 'cursor-ring';
+        document.body.appendChild(cursorRing);
+
+        // Track mouse movement
+        document.addEventListener('mousemove', (e) => {
+            cursor.x = e.clientX;
+            cursor.y = e.clientY;
+            isMoving = true;
+
+            // Update cursor dot position
+            cursorDot.style.left = cursor.x - 4 + 'px';
+            cursorDot.style.top = cursor.y - 4 + 'px';
+
+            // Update cursor ring position with delay
+            setTimeout(() => {
+                cursorRing.style.left = cursor.x - 20 + 'px';
+                cursorRing.style.top = cursor.y - 20 + 'px';
+            }, 50);
+
+            // Create trail effect
+            createTrail(cursor.x, cursor.y);
+
+            // Clear moving flag after delay
+            setTimeout(() => { isMoving = false; }, 100);
+        });
+
+        // Create cursor trail
+        function createTrail(x, y) {
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            trail.style.left = x - 3 + 'px';
+            trail.style.top = y - 3 + 'px';
+            document.body.appendChild(trail);
+
+            setTimeout(() => {
+                trail.style.opacity = '0';
+                trail.style.transform = 'scale(0)';
+            }, 50);
+
+            setTimeout(() => {
+                document.body.removeChild(trail);
+            }, 200);
+        }
+
+        // Enhanced hover effects for interactive elements
+        document.querySelectorAll('.btn, .feature-card, .crisis-card, .advantage-card, .phone-mockup, .scanning-mockup, .hero-title-container, .certification-container').forEach(element => {
+            element.addEventListener('mouseenter', () => {
+                cursorDot.style.transform = 'scale(2)';
+                cursorRing.style.transform = 'scale(1.5)';
+                cursorRing.style.borderColor = 'rgba(76, 175, 80, 0.6)';
+            });
+
+            element.addEventListener('mouseleave', () => {
+                cursorDot.style.transform = 'scale(1)';
+                cursorRing.style.transform = 'scale(1)';
+                cursorRing.style.borderColor = 'rgba(76, 175, 80, 0.3)';
+            });
+        });
+
+        // Magnetic effect for buttons
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                btn.style.transform = `translateX(${x * 0.1}px) translateY(${y * 0.1}px) translateY(-3px)`;
+            });
+
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translateY(-3px)';
+            });
+        });
+
+        // Parallax effect for phone mockups
+        document.addEventListener('mousemove', (e) => {
+            const phones = document.querySelectorAll('.phone-mockup, .scanning-mockup');
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+
+            phones.forEach((phone, index) => {
+                const factor = (index + 1) * 0.3;
+                if (phone.classList.contains('scanning-mockup')) {
+                    phone.style.transform = `rotateY(3deg) rotateX(-2deg) translateX(${(x - 50) * factor * 0.02}px) translateY(${(y - 50) * factor * 0.02}px)`;
+                } else {
+                    phone.style.transform = `rotateY(-2deg) rotateX(5deg) translateX(${(x - 50) * factor * 0.02}px) translateY(${(y - 50) * factor * 0.02}px)`;
+                }
+            });
+        });
+
+        // Animated background particles based on cursor
+        function createCursorParticles() {
+            if (!isMoving) return;
+
+            const particle = document.createElement('div');
+            particle.style.position = 'fixed';
+            particle.style.width = Math.random() * 4 + 2 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.background = `linear-gradient(45deg, rgba(76, 175, 80, ${Math.random() * 0.5}), rgba(46, 125, 50, ${Math.random() * 0.3}))`;
+            particle.style.borderRadius = '50%';
+            particle.style.left = cursor.x + (Math.random() - 0.5) * 20 + 'px';
+            particle.style.top = cursor.y + (Math.random() - 0.5) * 20 + 'px';
+            particle.style.pointerEvents = 'none';
+            particle.style.zIndex = '9996';
+            
+            document.body.appendChild(particle);
+
+            // Animate particle
+            let opacity = 1;
+            let scale = 1;
+            const animateParticle = () => {
+                opacity -= 0.02;
+                scale += 0.02;
+                particle.style.opacity = opacity;
+                particle.style.transform = `scale(${scale}) translateY(-${(1 - opacity) * 50}px)`;
+
+                if (opacity > 0) {
+                    requestAnimationFrame(animateParticle);
+                } else {
+                    document.body.removeChild(particle);
+                }
+            };
+
+            requestAnimationFrame(animateParticle);
+        }
+
+        // Create cursor particles periodically
+        setInterval(createCursorParticles, 100);
+
+        // Add more dynamic animations to existing elements
+        const observeScroll = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Observe all animated elements
+        document.querySelectorAll('.feature-card, .step-card, .crisis-card, .advantage-card').forEach(el => {
+            observeScroll.observe(el);
+        });
+
+        // Add CSS for fadeInUp animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .ingredient-highlight {
+                animation: ingredientFound 0.8s ease-out forwards;
+                animation-fill-mode: both;
+            }
+
+            .scan-pulse {
+                animation: scanPulse 1s ease-in-out;
+            }
+
+            @keyframes scanPulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.05); filter: brightness(1.2); }
+                100% { transform: scale(1); }
+            }
+
+            .text-scanning {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .text-scanning::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(76, 175, 80, 0.4), transparent);
+                animation: textSweep 2s ease-in-out;
+            }
+
+            @keyframes textSweep {
+                0% { left: -100%; }
+                100% { left: 100%; }
+            }
+            @keyframes textPulseGlow {
+                0%, 100% { 
+                    text-shadow: 
+                        0 0 10px rgba(76, 175, 80, 0.4),
+                        0 0 20px rgba(76, 175, 80, 0.2),
+                        0 0 30px rgba(27, 54, 93, 0.1);
+                }
+                50% { 
+                    text-shadow: 
+                        0 0 20px rgba(76, 175, 80, 0.6),
+                        0 0 40px rgba(76, 175, 80, 0.4),
+                        0 0 60px rgba(27, 54, 93, 0.2);
+                }
+            }
+
+            .hero-magnetic-effect {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            .hero-magnetic-effect:hover {
+                transform: scale(1.05);
+                filter: brightness(1.1);
+            }
+
+            .title-shimmer {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .title-shimmer::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+                animation: shimmerMove 3s ease-in-out infinite;
+                animation-delay: 2s;
+            }
+
+            @keyframes shimmerMove {
+                0% { left: -100%; }
+                100% { left: 100%; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Enhanced title animation with magnetic effect
+        function enhanceHeroTitle() {
+            const heroTitle = document.querySelector('.hero-title-container');
+            if (heroTitle) {
+                heroTitle.classList.add('hero-magnetic-effect', 'title-shimmer');
+                
+                // Add magnetic effect on mouse move
+                heroTitle.addEventListener('mousemove', (e) => {
+                    const rect = heroTitle.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    
+                    heroTitle.style.transform = `translate(${x * 0.02}px, ${y * 0.02}px) scale(1.02)`;
+                });
+                
+                heroTitle.addEventListener('mouseleave', () => {
+                    heroTitle.style.transform = 'scale(1)';
+                });
+            }
+        }
+
+        // Initialize enhanced effects
+        setTimeout(enhanceHeroTitle, 1000);
+
+        // Dynamic Certification Animation
+        function animateCertification() {
+            const certQuote = document.querySelector('.cert-quote');
+            const certSignature = document.querySelector('.cert-signature');
+            const certTitle = document.querySelector('.cert-title-main');
+            
+            if (!certQuote || !certSignature || !certTitle) return;
+            
+            // Reset animations
+            certQuote.style.animation = 'none';
+            certSignature.style.animation = 'none';
+            certTitle.style.animation = 'none';
+            
+            // Trigger reflow
+            certQuote.offsetHeight;
+            certSignature.offsetHeight;
+            certTitle.offsetHeight;
+            
+            // Restart animations with enhanced effects
+            certTitle.style.animation = 'certTitleMegaShine 3s ease-in-out infinite';
+            certQuote.style.animation = 'quoteMegaTypewriter 6s ease-out forwards';
+            certSignature.style.animation = 'signatureMegaAppear 3s ease-out 4s forwards';
+        }
+
+        // Enhanced certification interactions
+        function initializeCertificationInteractions() {
+            const certContainer = document.querySelector('.certification-container');
+            const certTitle = document.querySelector('.cert-title-main');
+            const quotHighlights = document.querySelectorAll('.quote-highlight');
+            
+            if (certContainer) {
+                certContainer.addEventListener('click', () => {
+                    // Create explosion effect
+                    createCertificationExplosion();
+                    
+                    // Restart all animations
+                    animateCertification();
+                    
+                    // Pulse effect
+                    certContainer.style.animation = 'certificationMegaPulse 1s ease-in-out';
+                    setTimeout(() => {
+                        certContainer.style.animation = 'certificationMegaPulse 5s ease-in-out infinite';
+                    }, 1000);
+                });
+
+                certContainer.addEventListener('mouseenter', () => {
+                    // Enhance glow on hover
+                    certContainer.style.boxShadow = '0 0 80px rgba(76, 175, 80, 0.5)';
+                    certContainer.style.borderColor = 'rgba(76, 175, 80, 1)';
+                });
+
+                certContainer.addEventListener('mouseleave', () => {
+                    // Reset glow
+                    certContainer.style.boxShadow = '';
+                    certContainer.style.borderColor = '';
+                });
+            }
+
+            if (certTitle) {
+                certTitle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    // Title click effect
+                    certTitle.style.transform = 'scale(1.1)';
+                    certTitle.style.textShadow = '0 0 40px rgba(76, 175, 80, 1), 0 0 80px rgba(76, 175, 80, 0.8)';
+                    
+                    setTimeout(() => {
+                        certTitle.style.transform = 'scale(1)';
+                        certTitle.style.textShadow = '';
+                    }, 500);
+                });
+            }
+
+            quotHighlights.forEach(highlight => {
+                highlight.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    // Highlight click effect
+                    highlight.style.background = 'linear-gradient(135deg, rgba(76, 175, 80, 0.8), rgba(27, 54, 93, 0.8))';
+                    highlight.style.transform = 'scale(1.1)';
+                    
+                    setTimeout(() => {
+                        highlight.style.background = '';
+                        highlight.style.transform = 'scale(1)';
+                    }, 300);
+                });
+            });
+        }
+
+        // Initialize enhanced 3D interactions
+        function initialize3DInteractions() {
+            // 3D Title interactions
+            const showcaseTitle = document.querySelector('.showcase-title-3d');
+            const showcaseDescription = document.querySelector('.showcase-description-3d');
+            const featureItems = document.querySelectorAll('.feature-item-3d');
+            const btn3Ds = document.querySelectorAll('.btn-3d');
+
+            if (showcaseTitle) {
+                showcaseTitle.addEventListener('click', () => {
+                    // Create title explosion effect
+                    create3DTitleExplosion();
+                    
+                    // Enhanced pulse effect
+                    showcaseTitle.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(-20px) scale(1.1)';
+                    showcaseTitle.style.borderColor = 'rgba(76, 175, 80, 1)';
+                    showcaseTitle.style.boxShadow = '0 40px 80px rgba(76, 175, 80, 0.6)';
+                    
+                    setTimeout(() => {
+                        showcaseTitle.style.transform = '';
+                        showcaseTitle.style.borderColor = '';
+                        showcaseTitle.style.boxShadow = '';
+                    }, 600);
+                });
+            }
+
+            if (showcaseDescription) {
+                showcaseDescription.addEventListener('click', () => {
+                    // Description ripple effect
+                    createRippleEffect(showcaseDescription);
+                    
+                    // Rotate description
+                    showcaseDescription.style.transform = 'perspective(1000px) rotateX(10deg) rotateY(-10deg) translateY(-15px) scale(1.05)';
+                    
+                    setTimeout(() => {
+                        showcaseDescription.style.transform = '';
+                    }, 500);
+                });
+            }
+
+            // Feature items interactions
+            featureItems.forEach((item, index) => {
+                item.addEventListener('click', () => {
+                    // Staggered activation effect
+                    item.style.background = 'linear-gradient(145deg, rgba(76, 175, 80, 0.4), rgba(27, 54, 93, 0.4))';
+                    item.style.transform = 'perspective(800px) rotateX(0deg) rotateY(15deg) translateY(-20px) scale(1.1)';
+                    item.style.borderColor = 'rgba(76, 175, 80, 1)';
+                    
+                    // Create feature sparkle effect
+                    createFeatureSparkles(item);
+                    
+                    setTimeout(() => {
+                        item.style.background = '';
+                        item.style.transform = '';
+                        item.style.borderColor = '';
+                    }, 800);
+                });
+
+                // Enhanced hover interactions
+                item.addEventListener('mouseenter', () => {
+                    // Add extra rotation based on position
+                    const rotationY = (index % 2 === 0) ? 8 : -8;
+                    item.style.transform = `perspective(800px) rotateX(0deg) rotateY(${rotationY}deg) translateY(-12px) scale(1.03)`;
+                });
+            });
+
+            // 3D Buttons interactions
+            btn3Ds.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Button press effect
+                    btn.style.transform = 'perspective(600px) rotateX(0deg) rotateY(0deg) translateY(-3px) scale(0.95)';
+                    
+                    // Create button ripple
+                    createButtonRipple(btn, e);
+                    
+                    setTimeout(() => {
+                        btn.style.transform = '';
+                        // Navigate to target if it exists
+                        const href = btn.getAttribute('href');
+                        if (href && href.startsWith('#')) {
+                            const target = document.querySelector(href);
+                            if (target) {
+                                target.scrollIntoView({ behavior: 'smooth' });
+                            }
+                        }
+                    }, 200);
+                });
+            });
+        }
+
+        // Create 3D title explosion effect
+        function create3DTitleExplosion() {
+            const showcaseTitle = document.querySelector('.showcase-title-3d');
+            if (!showcaseTitle) return;
+            
+            const rect = showcaseTitle.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            // Create multiple 3D explosion particles
+            for (let i = 0; i < 16; i++) {
+                const particle = document.createElement('div');
+                particle.style.cssText = `
+                    position: fixed;
+                    width: 12px;
+                    height: 12px;
+                    background: linear-gradient(45deg, #4CAF50, #81C784, #ffffff);
+                    border-radius: 50%;
+                    left: ${centerX}px;
+                    top: ${centerY}px;
+                    pointer-events: none;
+                    z-index: 9999;
+                    box-shadow: 0 0 15px rgba(76, 175, 80, 0.8);
+                `;
+                
+                document.body.appendChild(particle);
+                
+                // Animate particle in 3D space
+                const angle = (i / 16) * Math.PI * 2;
+                const distance = 200 + Math.random() * 150;
+                const endX = centerX + Math.cos(angle) * distance;
+                const endY = centerY + Math.sin(angle) * distance;
+                const rotationZ = Math.random() * 720;
+                
+                particle.animate([
+                    { 
+                        left: centerX + 'px', 
+                        top: centerY + 'px', 
+                        opacity: 1, 
+                        transform: 'scale(1) rotateZ(0deg)' 
+                    },
+                    { 
+                        left: endX + 'px', 
+                        top: endY + 'px', 
+                        opacity: 0, 
+                        transform: `scale(3) rotateZ(${rotationZ}deg)` 
+                    }
+                ], {
+                    duration: 1200,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                }).onfinish = () => {
+                    particle.remove();
+                };
+            }
+        }
+
+        // Create ripple effect
+        function createRippleEffect(element) {
+            const rect = element.getBoundingClientRect();
+            const ripple = document.createElement('div');
+            ripple.style.cssText = `
+                position: absolute;
+                border-radius: 50%;
+                background: radial-gradient(circle, rgba(76, 175, 80, 0.3), transparent 70%);
+                transform: scale(0);
+                animation: ripple 0.6s linear;
+                left: 50%;
+                top: 50%;
+                width: 100px;
+                height: 100px;
+                margin-left: -50px;
+                margin-top: -50px;
+                pointer-events: none;
+            `;
+            
+            element.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        }
+
+        // Create feature sparkles
+        function createFeatureSparkles(element) {
+            const rect = element.getBoundingClientRect();
+            
+            for (let i = 0; i < 6; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.style.cssText = `
+                    position: fixed;
+                    width: 6px;
+                    height: 6px;
+                    background: #ffffff;
+                    border-radius: 50%;
+                    left: ${rect.left + Math.random() * rect.width}px;
+                    top: ${rect.top + Math.random() * rect.height}px;
+                    pointer-events: none;
+                    z-index: 9999;
+                    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+                `;
+                
+                document.body.appendChild(sparkle);
+                
+                sparkle.animate([
+                    { opacity: 0, transform: 'scale(0)' },
+                    { opacity: 1, transform: 'scale(1)' },
+                    { opacity: 0, transform: 'scale(2)' }
+                ], {
+                    duration: 800,
+                    easing: 'ease-out'
+                }).onfinish = () => {
+                    sparkle.remove();
+                };
+            }
+        }
+
+        // Create button ripple
+        function createButtonRipple(button, event) {
+            const rect = button.getBoundingClientRect();
+            const ripple = document.createElement('div');
+            const size = Math.max(rect.width, rect.height);
+            const x = event.clientX - rect.left - size / 2;
+            const y = event.clientY - rect.top - size / 2;
+            
+            ripple.style.cssText = `
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.3);
+                transform: scale(0);
+                animation: buttonRipple 0.6s linear;
+                left: ${x}px;
+                top: ${y}px;
+                width: ${size}px;
+                height: ${size}px;
+                pointer-events: none;
+            `;
+            
+            button.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        }
+
+        // Create floating background particles
+        function createBackgroundParticles() {
+            const bg = document.querySelector('.animated-bg');
+            if (!bg) return;
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = Math.random() * 6 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = `linear-gradient(45deg, rgba(76, 175, 80, ${Math.random() * 0.3}), rgba(27, 54, 93, ${Math.random() * 0.2}))`;
+                particle.style.borderRadius = '50%';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animation = `bgParticleFloat ${Math.random() * 10 + 10}s ease-in-out infinite`;
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                
+                bg.appendChild(particle);
+                
+                // Remove particle after animation cycle
+                setTimeout(() => {
+                    if (particle.parentNode) {
+                        particle.parentNode.removeChild(particle);
+                    }
+                }, (Math.random() * 10 + 10) * 1000);
+            }
+        }
+
+        // Enhanced scroll observer for certification
+        const certificationObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setTimeout(animateCertification, 500);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        // Observe certification container
+        const certContainer = document.querySelector('.certification-container');
+        if (certContainer) {
+            certificationObserver.observe(certContainer);
+        }
+
+        // Create background particles periodically
+        setInterval(createBackgroundParticles, 8000);
+        createBackgroundParticles(); // Initial call
+
+        // Interactive Mockup Animations
+        function initializeMockupInteractions() {
+            // Hero Phone Mockup Interactions
+            const heroPhone = document.querySelector('.phone-mockup .scan-area');
+            const heroScanIcon = document.querySelector('.phone-mockup .scan-icon');
+            const heroSafetyScore = document.querySelector('.phone-mockup .safety-score');
+            const settingsBtn = document.querySelector('.interactive-btn');
+
+            if (heroPhone) {
+                heroPhone.addEventListener('click', () => {
+                    // Trigger scan animation
+                    heroPhone.style.animation = 'scanAreaPulse 0.5s ease-in-out';
+                    
+                    // Create scan effect
+                    const scanEffect = document.createElement('div');
+                    scanEffect.style.cssText = `
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        background: radial-gradient(circle, rgba(76, 175, 80, 0.3), transparent 70%);
+                        border-radius: 25px;
+                        animation: scanEffect 1s ease-out;
+                        pointer-events: none;
+                        z-index: 20;
+                    `;
+                    
+                    heroPhone.appendChild(scanEffect);
+                    
+                    setTimeout(() => {
+                        scanEffect.remove();
+                        heroPhone.style.animation = 'scanAreaPulse 3s ease-in-out infinite';
+                    }, 1000);
+                });
+            }
+
+            if (heroScanIcon) {
+                heroScanIcon.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    // Create camera flash effect
+                    const flash = document.createElement('div');
+                    flash.style.cssText = `
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        width: 100vw;
+                        height: 100vh;
+                        background: rgba(255, 255, 255, 0.8);
+                        z-index: 9999;
+                        pointer-events: none;
+                        animation: cameraFlash 0.3s ease-out;
+                    `;
+                    
+                    document.body.appendChild(flash);
+                    
+                    setTimeout(() => {
+                        flash.remove();
+                    }, 300);
+                });
+            }
+
+            if (heroSafetyScore) {
+                heroSafetyScore.addEventListener('click', () => {
+                    // Animate score change
+                    const scoreIcon = heroSafetyScore.querySelector('.score-icon');
+                    const scoreText = heroSafetyScore.querySelector('div:last-child div:first-child');
+                    
+                    if (scoreIcon && scoreText) {
+                        scoreIcon.style.animation = 'scoreIconSpin 0.8s ease-in-out';
+                        scoreText.style.animation = 'textPulseGlow 0.8s ease-in-out';
+                    }
+                });
+            }
+
+            if (settingsBtn) {
+                settingsBtn.addEventListener('click', () => {
+                    // Settings button animation
+                    settingsBtn.style.transform = 'scale(1.2) rotate(180deg)';
+                    settingsBtn.style.background = 'rgba(76, 175, 80, 0.5)';
+                    
+                    setTimeout(() => {
+                        settingsBtn.style.transform = 'scale(1) rotate(0deg)';
+                        settingsBtn.style.background = 'rgba(76, 175, 80, 0.2)';
+                    }, 300);
+                });
+            }
+
+            // Scanning Mockup Interactions
+            const scanFrame = document.querySelector('.scanning-mockup .scan-frame');
+            const productLabel = document.querySelector('.scanning-mockup .product-label');
+            const controlBtns = document.querySelectorAll('.scanning-mockup .control-btn');
+            const progressBar = document.querySelector('.scanning-mockup .progress-fill');
+
+            if (scanFrame) {
+                scanFrame.addEventListener('click', () => {
+                    // Trigger intensive scanning effect
+                    scanFrame.style.borderColor = '#81C784';
+                    scanFrame.style.boxShadow = '0 0 40px rgba(76, 175, 80, 0.8), inset 0 0 40px rgba(76, 175, 80, 0.3)';
+                    
+                    // Restart scanning animations
+                    const scanBeam = document.querySelector('.scanning-beam');
+                    const detectionBoxes = document.querySelectorAll('.text-detection-box');
+                    
+                    if (scanBeam) {
+                        scanBeam.style.animation = 'none';
+                        scanBeam.offsetHeight; // Trigger reflow
+                        scanBeam.style.animation = 'scanBeam 1.5s ease-in-out';
+                    }
+                    
+                    detectionBoxes.forEach((box, index) => {
+                        setTimeout(() => {
+                            box.style.animation = 'none';
+                            box.offsetHeight;
+                            box.style.animation = 'detectText 2s ease-in-out';
+                        }, index * 200);
+                    });
+                });
+            }
+
+            if (productLabel) {
+                productLabel.addEventListener('click', () => {
+                    // Product label interaction
+                    productLabel.style.transform = 'rotateX(-2deg) rotateY(3deg) scale(1.05)';
+                    productLabel.style.boxShadow = '0 8px 25px rgba(76, 175, 80, 0.4)';
+                    
+                    setTimeout(() => {
+                        productLabel.style.transform = 'rotateX(5deg) rotateY(-2deg) scale(1)';
+                        productLabel.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.3)';
+                    }, 500);
+                });
+            }
+
+            controlBtns.forEach((btn, index) => {
+                btn.addEventListener('click', () => {
+                    // Control button effects
+                    btn.style.background = 'rgba(76, 175, 80, 0.5)';
+                    btn.style.transform = 'scale(1.3)';
+                    
+                    // Different effects for different buttons
+                    if (index === 0) { // Settings
+                        btn.innerHTML = '✓';
+                    } else if (index === 1) { // Flash
+                        // Create flash effect
+                        const flash = document.createElement('div');
+                        flash.style.cssText = `
+                            position: absolute;
+                            top: 0;
+                            left: 0;
+                            width: 100%;
+                            height: 100%;
+                            background: rgba(255, 255, 255, 0.6);
+                            border-radius: 37px;
+                            pointer-events: none;
+                            z-index: 50;
+                            animation: flashEffect 0.2s ease-out;
+                        `;
+                        
+                        document.querySelector('.scanning-interface').appendChild(flash);
+                        
+                        setTimeout(() => {
+                            flash.remove();
+                        }, 200);
+                    } else if (index === 2) { // Rotate
+                        const viewfinder = document.querySelector('.camera-viewfinder');
+                        if (viewfinder) {
+                            viewfinder.style.transform = 'rotate(90deg)';
+                            setTimeout(() => {
+                                viewfinder.style.transform = 'rotate(0deg)';
+                            }, 800);
+                        }
+                    }
+                    
+                    setTimeout(() => {
+                        btn.style.background = 'rgba(0, 0, 0, 0.6)';
+                        btn.style.transform = 'scale(1)';
+                        if (index === 0) {
+                            btn.innerHTML = '⚙️';
+                        }
+                    }, 400);
+                });
+            });
+
+            // Progress bar click
+            if (progressBar) {
+                progressBar.addEventListener('click', () => {
+                    progressBar.style.animation = 'none';
+                    progressBar.offsetHeight;
+                    progressBar.style.animation = 'progressFill 2s ease-in-out';
+                });
+            }
+        }
+
+        // Parallax effect for phone mockups (enhanced)
+        document.addEventListener('mousemove', (e) => {
+            const phones = document.querySelectorAll('.phone-mockup, .scanning-mockup');
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+
+            phones.forEach((phone, index) => {
+                const factor = (index + 1) * 0.3;
+                const intensity = phone.matches(':hover') ? 1.5 : 1;
+                
+                if (phone.classList.contains('scanning-mockup')) {
+                    phone.style.transform = `rotateY(${3 + (x - 50) * 0.05 * intensity}deg) rotateX(${-2 + (y - 50) * -0.02 * intensity}deg) translateX(${(x - 50) * factor * 0.02}px) translateY(${(y - 50) * factor * 0.02}px)`;
+                } else {
+                    phone.style.transform = `rotateY(${-2 + (x - 50) * 0.05 * intensity}deg) rotateX(${5 + (y - 50) * -0.02 * intensity}deg) translateX(${(x - 50) * factor * 0.02}px) translateY(${(y - 50) * factor * 0.02}px)`;
+                }
+            });
+        });
+
+        // Initialize mockup interactions
+        setTimeout(initializeMockupInteractions, 2000);
+
+        // Initialize certification interactions
+        setTimeout(initializeCertificationInteractions, 1500);
+
+        // Add CSS for new 3D animations
+        const new3DAnimationsStyle = document.createElement('style');
+        new3DAnimationsStyle.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+
+            @keyframes buttonRipple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+
+            .showcase-title-3d:active {
+                transform: perspective(1000px) rotateX(5deg) rotateY(0deg) translateY(-5px) scale(0.98) !important;
+            }
+
+            .showcase-description-3d:active {
+                transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(-5px) scale(0.98) !important;
+            }
+
+            .feature-item-3d:active {
+                transform: perspective(800px) rotateX(0deg) rotateY(0deg) translateY(-8px) scale(0.98) !important;
+            }
+
+            @keyframes cameraLens {
+                0%, 100% { 
+                    background: radial-gradient(circle, #1a1a1a, #333);
+                    transform: translateX(-50%) scale(1);
+                }
+                50% { 
+                    background: radial-gradient(circle, #1a1a1a, #4CAF50);
+                    transform: translateX(-50%) scale(1.1);
+                }
+            }
+        `;
+        document.head.appendChild(new3DAnimationsStyle);
+
+        // Add CSS for new animations
+        const mockupAnimationsStyle = document.createElement('style');
+        mockupAnimationsStyle.textContent = `
+            @keyframes scanEffect {
+                0% { opacity: 0; transform: scale(0.8); }
+                50% { opacity: 1; transform: scale(1.1); }
+                100% { opacity: 0; transform: scale(1.2); }
+            }
+
+            @keyframes cameraFlash {
+                0% { opacity: 0; }
+                50% { opacity: 1; }
+                100% { opacity: 0; }
+            }
+
+            @keyframes flashEffect {
+                0% { opacity: 0; }
+                50% { opacity: 1; }
+                100% { opacity: 0; }
+            }
+
+            .phone-mockup:hover .scan-area {
+                transform: scale(1.02);
+                border-color: #81C784;
+            }
+
+            .scanning-mockup:hover .scan-frame {
+                transform: scale(1.02);
+                border-color: #81C784;
+            }
+
+            .phone-mockup .scan-area:active {
+                transform: scale(0.98);
+            }
+
+            .scanning-mockup .scan-frame:active {
+                transform: scale(0.98);
+            }
+
+            /* Haptic feedback effects */
+            .haptic-feedback {
+                animation: hapticPulse 0.1s ease-out;
+            }
+
+            @keyframes hapticPulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(0.95); }
+                100% { transform: scale(1); }
+            }
+
+            /* Success feedback */
+            .success-feedback {
+                animation: successPulse 0.6s ease-out;
+            }
+
+            @keyframes successPulse {
+                0% { transform: scale(1); filter: brightness(1); }
+                30% { transform: scale(1.05); filter: brightness(1.2); }
+                100% { transform: scale(1); filter: brightness(1); }
+            }
+        `;
+        document.head.appendChild(mockupAnimationsStyle);
+
+        // Add haptic feedback to clickable elements
+        function addHapticFeedback() {
+            const clickableElements = document.querySelectorAll('.scan-area, .scan-icon, .safety-score, .scan-frame, .control-btn, .interactive-btn, .certification-container, .cert-title-main, .quote-highlight');
+            
+            clickableElements.forEach(element => {
+                element.addEventListener('click', function() {
+                    this.classList.add('haptic-feedback');
+                    setTimeout(() => {
+                        this.classList.remove('haptic-feedback');
+                    }, 100);
+                });
+            });
+        }
+
+        // Initialize haptic feedback
+        setTimeout(addHapticFeedback, 2500);
+
+        // Add CSS for background particle animation
+        const bgParticleStyle = document.createElement('style');
+        bgParticleStyle.textContent = `
+            @keyframes bgParticleFloat {
+                0% { 
+                    transform: translateY(100vh) translateX(0px) rotate(0deg);
+                    opacity: 0;
+                }
+                10% { opacity: 1; }
+                90% { opacity: 1; }
+                100% { 
+                    transform: translateY(-100px) translateX(${Math.random() * 200 - 100}px) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(bgParticleStyle);
+
+        // Enhanced scanning animation
+        function simulateScanning() {
+            const scanningMockup = document.querySelector('.scanning-mockup');
+            if (!scanningMockup) return;
+
+            const productLabel = scanningMockup.querySelector('.product-label');
+            const ingredients = scanningMockup.querySelectorAll('.ingredient-highlight');
+            const detectionBoxes = scanningMockup.querySelectorAll('.text-detection-box');
+            
+            // Add scanning pulse effect
+            setInterval(() => {
+                if (productLabel) {
+                    productLabel.classList.add('scan-pulse');
+                    setTimeout(() => {
+                        productLabel.classList.remove('scan-pulse');
+                    }, 1000);
+                }
+            }, 6000);
+
+            // Simulate text scanning effects
+            setInterval(() => {
+                ingredients.forEach((ingredient, index) => {
+                    setTimeout(() => {
+                        ingredient.classList.add('text-scanning');
+                        setTimeout(() => {
+                            ingredient.classList.remove('text-scanning');
+                        }, 2000);
+                    }, index * 600);
+                });
+            }, 8000);
+
+            // Add detection box glowing effect
+            detectionBoxes.forEach((box, index) => {
+                setInterval(() => {
+                    box.style.boxShadow = '0 0 15px rgba(76, 175, 80, 0.8)';
+                    setTimeout(() => {
+                        box.style.boxShadow = '0 0 8px rgba(76, 175, 80, 0.4)';
+                    }, 500);
+                }, 4000 + (index * 800));
+            });
+        }
+
+        // Initialize scanning simulation
+        setTimeout(simulateScanning, 1000);
+
+        // Add dynamic hover effects to feature cards
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-15px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(-10px) scale(1)';
+            });
+        });
+
+        // Animate stats when they come into view
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumber = entry.target.querySelector('.stat-number');
+                    const finalNumber = statNumber.textContent;
+                    statNumber.textContent = '0';
+                    
+                    // Simple counter animation
+                    let current = 0;
+                    const increment = finalNumber.includes('K') ? 10000 : 
+                                    finalNumber.includes('M') ? 100000 : 1;
+                    const target = parseInt(finalNumber.replace(/[^\d]/g, ''));
+                    
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            statNumber.textContent = finalNumber;
+                            clearInterval(timer);
+                        } else {
+                            statNumber.textContent = current.toLocaleString() + 
+                                (finalNumber.includes('K') ? 'K' : 
+                                 finalNumber.includes('M') ? 'M' : '');
+                        }
+                    }, 50);
+                    
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-item').forEach(stat => {
+            statsObserver.observe(stat);
+        });
+    </script>
+</body>
+</html>
